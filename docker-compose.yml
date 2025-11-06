@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: infinum-marketplace-db
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=marketplace
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  db_data:
